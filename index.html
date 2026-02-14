@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Sakshi 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: system-ui, Arial;
+    background: linear-gradient(160deg,#ff4d6d,#ff8fab);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+/* Center text */
+
+.main {
+    z-index: 5;
+}
+
+.title {
+    font-size: 36px;
+    font-weight: 900;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%,100% {opacity:1}
+    50% {opacity:.35}
+}
+
+.sub {
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+button {
+    margin-top: 22px;
+    padding: 16px 26px;
+    border: none;
+    border-radius: 40px;
+    font-size: 18px;
+    font-weight: 800;
+    background: white;
+    color: #c9184a;
+}
+
+/* BIG floating hearts */
+
+.big-heart {
+    position: fixed;
+    bottom: -80px;
+    animation: floatHeart linear infinite;
+    z-index: 1;
+}
+
+@keyframes floatHeart {
+    to {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Floating letters */
+
+.letter {
+    position: fixed;
+    bottom: -40px;
+    font-weight: bold;
+    animation: floatUp linear forwards;
+    z-index: 3;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+
+/* I LOVE YOU rising text */
+
+.love {
+    position: fixed;
+    bottom: -40px;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 10px #fff;
+    animation: riseLove linear forwards;
+    z-index: 4;
+}
+
+@keyframes riseLove {
+    to {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="main">
+    <div class="title">💖 Happy Valentine’s Day 💖</div>
+    <div class="sub">Dear Sakshi 🌸</div>
+    <button onclick="startMagic()">Tap for Love ✨</button>
+</div>
+
+<script>
+const text = "SAKSHI YOU ARE SPECIAL";
+
+/* Tap trigger */
+function startMagic() {
+    for (let i = 0; i < text.length; i++) {
+        setTimeout(() => makeLetter(text[i]), i * 120);
+    }
+}
+
+/* Floating letters */
+function makeLetter(char) {
+    const s = document.createElement("span");
+    s.className = "letter";
+    s.innerText = char;
+    s.style.left = Math.random()*100 + "vw";
+    s.style.fontSize = (28 + Math.random()*28) + "px";
+    s.style.animationDuration = (4 + Math.random()*3) + "s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),8000);
+}
+
+/* Big hearts loop */
+function makeHeart() {
+    const h = document.createElement("div");
+    h.className = "big-heart";
+    h.innerText = "💖";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (60 + Math.random()*60) + "px";
+    h.style.animationDuration = (6 + Math.random()*4) + "s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),10000);
+}
+setInterval(makeHeart, 700);
+
+/* I LOVE YOU upward text */
+function makeLove() {
+    const l = document.createElement("div");
+    l.className = "love";
+    l.innerText = "I LOVE YOU";
+    l.style.left = Math.random()*100 + "vw";
+    l.style.fontSize = (22 + Math.random()*22) + "px";
+    l.style.animationDuration = (5 + Math.random()*3) + "s";
+    document.body.appendChild(l);
+    setTimeout(()=>l.remove(),9000);
+}
+setInterval(makeLove, 900);
+
+</script>
+
+</body>
+</html>
